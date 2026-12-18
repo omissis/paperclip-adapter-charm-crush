@@ -1,0 +1,62 @@
+{
+  "name": "paperclip-adapter-charm-crush",
+  "version": "0.1.0",
+  "description": "Charm Crush external adapter plugin for Paperclip",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deltadrai/paperclip-adapter-charm-crush.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deltadrai/paperclip-adapter-charm-crush/issues"
+  },
+  "keywords": [
+    "paperclip",
+    "paperclip-adapter",
+    "charm",
+    "crush",
+    "charmbracelet",
+    "ai-agent"
+  ],
+  "paperclip": {
+    "adapterUiParser": "1.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./ui-parser": {
+      "types": "./dist/ui-parser.d.ts",
+      "import": "./dist/ui-parser.js",
+      "default": "./dist/ui-parser.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@paperclipai/adapter-utils": "^2026.1023.0",
+    "@paperclipai/shared": "^2026.1023.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
